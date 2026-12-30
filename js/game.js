@@ -21,7 +21,6 @@ var game = {
     $('#level-counter .total').text(levels.length);
     $('#editor').show();
     $('#share').hide();
-    $('#language').val(game.language);
     $('input[value="' + game.colorblind + '"]', '#colorblind').prop('checked', true);
 
     this.setHandlers();
@@ -467,6 +466,7 @@ var game = {
   },
 
   translate: function() {
+    $('#language').val(game.language);
     document.title = messages.title[game.language] || messages.title.en;
     $('html').attr('lang', game.language);
 
