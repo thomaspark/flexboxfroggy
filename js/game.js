@@ -21,7 +21,6 @@ var game = {
     $('#level-counter .total').text(levels.length);
     $('#editor').show();
     $('#share').hide();
-    $('#language').val(game.language);
     $('input[value="' + game.colorblind + '"]', '#colorblind').prop('checked', true);
 
     this.setHandlers();
@@ -467,18 +466,20 @@ var game = {
   },
 
   translate: function() {
-    document.title = messages.title[game.language] || messages.title.en;
-    $('html').attr('lang', game.language);
+    var language = messages.languageActive.hasOwnProperty(game.language) ? game.language : 'en';
+    $('#language').val(language);
+    document.title = messages.title[language] || messages.title.en;
+    $('html').attr('lang', language);
 
     var level = $('#editor').is(':visible') ? levels[game.level] : levelWin;
-    var instructions = level.instructions[game.language] || level.instructions.en;
+    var instructions = level.instructions[language] || level.instructions.en;
     $('#instructions').html(instructions);
     game.loadDocs();
 
     $('.translate').each(function() {
       var label = $(this).attr('id');
       if (messages[label]) {
-        var text = messages[label][game.language] || messages[label].en;
+        var text = messages[label][language] || messages[label].en;
 	  }
 
       $('#' + label).text(text);
