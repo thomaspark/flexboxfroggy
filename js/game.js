@@ -1,4 +1,5 @@
 var game = {
+  advanceTimer: null,
   colorblind: (localStorage.colorblind && JSON.parse(localStorage.colorblind)) || 'false',
   language: window.location.hash.substring(1) || 'en',
   difficulty: 'easy',
@@ -30,6 +31,8 @@ var game = {
 
   setHandlers: function() {
     $('#next').on('click', function() {
+      if (game.advanceTimer !== null) return;
+
       $('#code').focus();
 
       if ($(this).hasClass('disabled')) {
@@ -44,7 +47,7 @@ var game = {
       $('.frog').addClass('animated bounceOutUp');
       $('.arrow, #next').addClass('disabled');
 
-      setTimeout(function() {
+      game.advanceTimer = setTimeout(function() {
         if (game.level >= levels.length - 1) {
           game.win();
         } else {
@@ -55,6 +58,10 @@ var game = {
 
     $('#code').on('keydown', function(e) {
       if (e.keyCode === 13) {
+        if (game.advanceTimer !== null) {
+          e.preventDefault();
+          return;
+        }
 
         if (e.ctrlKey || e.metaKey) {
           e.preventDefault();
@@ -253,6 +260,9 @@ var game = {
   },
 
   loadLevel: function(level) {
+    clearTimeout(game.advanceTimer);
+    game.advanceTimer = null;
+
     $('#editor').show();
     $('#share').hide();
     $('#background, #pond').removeClass('wrap').attr('style', '').empty();
@@ -397,6 +407,8 @@ var game = {
   },
 
   compare: function() {
+    if (game.advanceTimer !== null) return;
+
     var level = levels[game.level];
     var lilypads = {};
     var frogs = {};
